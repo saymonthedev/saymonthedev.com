@@ -12,6 +12,8 @@
     conversa: { label: "Em negociação", short: "Negociando" },
     fechado: { label: "Fechou", short: "Fechou" },
     sem_interesse: { label: "Sem interesse", short: "Sem interesse" },
+    // Não respondeu: diferente de recusar, dá para tentar de novo mais tarde.
+    sem_resposta: { label: "Sem resposta", short: "Sem resposta" },
   };
   const TABS = ["agora", "aguardando", "encerradas", "todas"];
   // Ordem dos grupos em cada aba: o que pede ação mais urgente vem primeiro.
@@ -29,6 +31,7 @@
     encerradas: [
       ["fechado", "Fecharam"],
       ["sem_interesse", "Sem interesse"],
+      ["sem_resposta", "Sem resposta"],
     ],
   };
   const EMPTY = {
@@ -318,6 +321,7 @@
     "retorno-enviado": (a, b) => time(a.followupAt) - time(b.followupAt) || byOrder(a, b),
     fechado: recentFirst,
     sem_interesse: recentFirst,
+    sem_resposta: recentFirst,
   };
 
   function matches(lead, query) {
@@ -360,6 +364,7 @@
       conversa: "Em negociação.",
       fechado: "Fechou!",
       sem_interesse: "Sem interesse por agora.",
+      sem_resposta: "Não respondeu. Dá para tentar de novo mais para a frente.",
     };
     return { text: fallback[status] || "", tone: "" };
   }

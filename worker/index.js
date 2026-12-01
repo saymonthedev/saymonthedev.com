@@ -11,7 +11,7 @@
  *   público.
  */
 
-const STATUSES = new Set(["novo", "enviado", "respondeu", "conversa", "fechado", "sem_interesse"]);
+const STATUSES = new Set(["novo", "enviado", "respondeu", "conversa", "fechado", "sem_interesse", "sem_resposta"]);
 const MAX_BODY = 20_000;
 const NOINDEX = "noindex, nofollow";
 
